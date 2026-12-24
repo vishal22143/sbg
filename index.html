@@ -1,0 +1,23 @@
+<!doctype html><html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>शौर्य भारत गॅस</title>
+<style>body{font-family:sans-serif;background:#0b3d91;color:#fff;text-align:center;padding:40px 18px;font-size:19px}a{display:inline-block;background:#fff;color:#0b3d91;font-weight:800;padding:14px 22px;border-radius:12px;text-decoration:none;margin-top:14px}</style></head>
+<body data-id="sbg-link-page"><h2>शौर्य भारत गॅस</h2><p id="m">⏳ पान उघडत आहे…</p><p id="h" hidden>आत्ता पान उघडत नाही. थोड्या वेळाने पुन्हा लिंक दाबा,<br>किंवा कार्यालयाला फोन करा.<br><a href="tel:8080030303">📞 80 80 03 03 03</a></p>
+<p style="font-size:15px">⚠️ गॅस गळती असल्यास लगेच <b>1906</b> वर फोन करा.</p>
+<script>
+var TOPIC='sbg-link-78d1cc7653d551b703ac',JWK={"kty":"EC","crv":"P-256","x":"TzhdG9CCLngDEdTr7Po65NK2Y7rzzwPNqTBMwcqj5UQ","y":"jLnenk-RlCmVq57tkTJvJtStVQ0GHMXrO7UPhVJApvA"};
+(async function(){
+  function fail(){document.getElementById('m').hidden=true;document.getElementById('h').hidden=false}
+  try{
+    var m=/^\?(\/c\/[A-Za-z0-9]{3,20}-[a-f0-9]{10})$/.exec(location.search); if(!m) return fail();
+    var key=await crypto.subtle.importKey('jwk',JWK,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+    var txt=await (await fetch('https://ntfy.sh/'+TOPIC+'/json?poll=1&since=12h',{cache:'no-store'})).text();
+    var list=[];txt.split('\n').forEach(function(l){try{var e=JSON.parse(l);if(e.event==='message'){var x=JSON.parse(e.message);if(x.u&&x.t&&x.s)list.push(x)}}catch(_){}});
+    list.sort(function(a,b){return b.t-a.t});
+    for(var i=0;i<list.length;i++){var x=list[i];
+      if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(x.u))continue;
+      var sig=Uint8Array.from(atob(x.s),function(c){return c.charCodeAt(0)});
+      if(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,new TextEncoder().encode(x.u+'|'+x.t))){location.replace(x.u+m[1]);return}
+    }
+    fail();
+  }catch(e){fail()}
+})();
+</script></body></html>
